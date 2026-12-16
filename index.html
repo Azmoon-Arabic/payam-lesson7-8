@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>آزمون آنلاین پیام‌های آسمان پایه هفتم - درس ششم (تو خدای بزرگ منی)</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --glow-green: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #17153b 50%, #2e236c 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        body.anti-screenshot-active .container {
+            filter: blur(18px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .screenshot-shield {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.92);
+            color: #fff;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            gap: 12px;
+        }
+
+        .screenshot-shield.visible {
+            display: flex;
+        }
+
+        .screenshot-shield h2 {
+            font-size: 1.4rem;
+            color: #fca5a5;
+        }
+
+        .screenshot-shield p {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            max-width: 440px;
+            line-height: 1.7;
+        }
+
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
+            padding: 30px 24px;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            transition: filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .error-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .hidden { display: none !important; }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eef2ff;
+            color: var(--primary);
+            border: 2px solid #c7d2fe;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            direction: ltr;
+            transition: all 0.3s;
+        }
+
+        .timer-badge.warning {
+            background: #fef2f2;
+            color: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 5%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .lesson-tag {
+            font-size: 0.78rem;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .type-tag {
+            font-size: 0.76rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.75;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-item {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            background: #fff;
+            line-height: 1.55;
+        }
+
+        .option-item:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-circle {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .tf-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 22px 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        .tf-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tf-card.true-card:hover,
+        .tf-card.true-card.selected {
+            border-color: #16a34a;
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.35);
+        }
+
+        .tf-card.false-card:hover,
+        .tf-card.false-card.selected {
+            border-color: #dc2626;
+            background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.3);
+        }
+
+        .tf-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            transition: transform 0.25s ease;
+        }
+
+        .true-card .tf-icon {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #86efac;
+        }
+
+        .false-card .tf-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 2px solid #fca5a5;
+        }
+
+        .tf-card.selected .tf-icon {
+            transform: scale(1.1);
+        }
+
+        .true-card.selected .tf-icon {
+            background: #16a34a;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+        }
+
+        .false-card.selected .tf-icon {
+            background: #dc2626;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+        }
+
+        .tf-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .match-stage {
+            position: relative;
+            background: linear-gradient(135deg, #0b1120 0%, #131c31 100%);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.06);
+        }
+
+        .match-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .match-board {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 76px 1fr;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .match-col-header {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-bottom: 4px;
+        }
+
+        .match-svg-layer {
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .match-svg-layer svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .glow-line {
+            stroke: #22c55e;
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            fill: none;
+            filter: drop-shadow(0 0 6px #22c55e) drop-shadow(0 0 12px rgba(34, 197, 94, 0.8));
+            animation: dashFlow 1.6s linear infinite;
+            stroke-dasharray: 9 5;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -28; }
+        }
+
+        .match-node {
+            position: relative;
+            background: rgba(30, 41, 59, 0.92);
+            color: #f1f5f9;
+            border: 1.5px solid #334155;
+            border-radius: 13px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.5;
+            cursor: grab;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .match-node:active {
+            cursor: grabbing;
+        }
+
+        .match-node.left-node:hover {
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+        }
+
+        .match-node.right-node {
+            cursor: pointer;
+        }
+
+        .match-node.right-node.drag-over {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.65);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+            transform: scale(1.02);
+        }
+
+        .match-node.picked {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+            background: rgba(14, 116, 144, 0.35);
+        }
+
+        .match-node.connected {
+            border-color: #22c55e;
+            background: rgba(20, 83, 45, 0.42);
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.32);
+        }
+
+        .port-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #64748b;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .match-node.connected .port-dot {
+            background: #4ade80;
+            box-shadow: 0 0 8px #22c55e, 0 0 14px #22c55e;
+        }
+
+        .match-status-bar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .clear-link-btn {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-link-btn:hover {
+            background: rgba(239, 68, 68, 0.28);
+        }
+
+        .student-profile-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: right;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .profile-item strong {
+            color: #0f172a;
+        }
+
+        .score-circle {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .score-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.88rem;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 13px 8px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .sync-status {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .sync-loading { background: #fef3c7; color: #92400e; }
+        .sync-success { background: #d1fae5; color: #065f46; }
+        .sync-error { background: #fee2e2; color: #991b1b; }
+
+        .summary-title {
+            text-align: right;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .review-section {
+            max-height: 320px;
+            overflow-y: auto;
+            border-top: 2px solid #f1f5f9;
+            padding-top: 14px;
+            text-align: right;
+        }
+
+        .review-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            border-right: 4px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .review-item.correct { border-right-color: var(--success); background: #f0fdf4; }
+        .review-item.wrong { border-right-color: var(--danger); background: #fef2f2; }
+
+        .credit-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .student-profile-card,
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-board {
+                grid-template-columns: 1fr 48px 1fr;
+            }
+            .match-node {
+                font-size: 0.78rem;
+                padding: 9px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="screenshot-shield" id="screenshot-shield">
+    <h2>محافظت از محتوای آزمون فعال است</h2>
+    <p>گرفتن اسکرین‌شات یا خروج از صفحه در حین آزمون مجاز نیست. برای ادامه آزمون، روی دکمه زیر بزنید.</p>
+    <button type="button" class="btn btn-primary" style="max-width: 240px;" id="resume-after-shield-btn">بازگشت به آزمون</button>
+</div>
+
+<div class="container">
+    <!-- کادر وضعیت زمان‌بندی و شمارش معکوس آزمون -->
+    <div id="exam-schedule-box" style="display: none; padding: 14px 16px; border-radius: 14px; font-weight: 700; text-align: center; margin-bottom: 16px; line-height: 1.85; font-size: 0.92rem;">
+        <div id="exam-schedule-message"></div>
+        <div id="exam-countdown-timer" style="font-size: 1.05rem; font-weight: 800; margin-top: 4px; direction: rtl; display: inline-block; letter-spacing: 0.5px;"></div>
+    </div>
+
+    <div id="exam-container">
+    <!-- بخش ۱: فرم ورود اختصاصی با کد دانش‌آموزی -->
+    <div id="login-screen">
+        <span class="header-badge">پایه هفتم • مدرسه شهید چمران </span>
+        <h1>آزمون آنلاین «از من تا خدا» پایه هفتم - درس ششم </h1>
+        <p class="subtitle">
+            پرسش‌های متن، فعالیت کلاسی، احکام بدگمانی و خودت را امتحان کن.
+        </p>
+
+        <div class="rules-box">
+            <strong>قوانین و ساختار آزمون:</strong><br>
+            • تعداد سوالات: <strong>۲۰ سوال تصادفی</strong>.<br>
+            • زمان هر سوال: دقیقاً <strong>۱ دقیقه (۶۰ ثانیه)</strong>. <br>
+            • تعداد مجاز شرکت در آزمون: <strong> حداکثر ۲ بار</strong>.<br>
+            • در پایان آزمون هنگام زدن ارسال نتایج صبر کنید تا عبارت سبز رنگ <strong> نتایج آزمون با موفقیت ارسال و ثبت شد</strong> را مشاهده کنید.<br>
+            • کد دانش آموزی اختصاصی <strong> همان کد ملی</strong> است.<br>
+        </div>
+
+        <div id="login-error" class="error-alert"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="studentCode">کد دانش‌آموزی اختصاصی:</label>
+                <input type="text" id="studentCode" class="form-control" placeholder="کد دانش‌آموزی خود را وارد کنید" inputmode="numeric" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span>تایید کد و شروع / ادامه آزمون</span>
+                <span>⬅</span>
+            </button>
+        </form>
+        <div class="credit-footer">دبیر: اسماعیل قاضی نیا</div>
+    </div>
+
+    <!-- بخش ۲: صفحه نمایش سوالات -->
+    <div id="quiz-screen" class="hidden">
+        <div class="quiz-top-bar">
+            <span id="student-badge">دانش‌آموز: ---</span>
+            <span id="question-counter">سوال ۱ از ۲۰</span>
+            <div class="timer-badge" id="timer-badge">
+                <span>⏱</span>
+                <span id="timer-display">01:00</span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="badges-row">
+                <span class="lesson-tag" id="lesson-tag">درس ۶</span>
+                <span class="type-tag" id="type-tag">چهارگزینه‌ای</span>
+            </div>
+            <div class="question-text" id="question-text">متن سوال...</div>
+        </div>
+
+        <!-- بوم وصل کردنی با درگ و دراپ و خط نورانی سبز -->
+        <div id="match-stage" class="match-stage hidden">
+            <div class="match-hint">
+                موارد ستون اول را بکشید و روی ستون دوم رها کنید (یا روی دو مورد کلیک/لمس کنید) تا با خط نورانی سبز وصل شوند.
+            </div>
+            <div class="match-board" id="match-board">
+                <div class="match-col" id="match-left-col"></div>
+                <div class="match-svg-layer" id="match-svg-layer">
+                    <svg id="match-svg"></svg>
+                </div>
+                <div class="match-col" id="match-right-col"></div>
+            </div>
+            <div class="match-status-bar">
+                <span id="match-counter">اتصال‌ها: ۰ از ۴</span>
+                <button type="button" class="clear-link-btn" id="clear-match-btn">پاک کردن اتصال‌ها</button>
+            </div>
+        </div>
+
+        <!-- کارت‌های گرافیکی صحیح / غلط -->
+        <div id="tf-container" class="tf-grid hidden"></div>
+
+        <!-- گزینه‌های چهارگزینه‌ای -->
+        <div class="options-list" id="options-container"></div>
+
+        <button type="button" id="next-btn" class="btn btn-primary">ثبت پاسخ و سوال بعدی ⬅</button>
+    </div>
+
+    <!-- بخش ۳: کارنامه، مشخصات، خلاصه سوالات و ثبت نهایی -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <span class="header-badge">کارنامه و خلاصه آزمون</span>
+        <h1>نتایج آزمون ثبت شد</h1>
+        <p class="subtitle">مشخصات شما، نمره نهایی و خلاصه وضعیت سوالات در ادامه قابل مشاهده است.</p>
+
+        <div class="student-profile-card">
+            <div class="profile-item">نام و نام خانوادگی: <strong id="res-name">---</strong></div>
+            <div class="profile-item">کد دانش‌آموزی: <strong id="res-code">---</strong></div>
+            <div class="profile-item">نام پدر: <strong id="res-father">---</strong></div>
+            <div class="profile-item">نوبت شرکت در آزمون: <strong id="res-attempt">---</strong></div>
+        </div>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-total">از ۲۰ نمره</span>
+        </div>
+
+        <div id="sync-status" class="sync-status sync-loading">
+            ⏳ در حال ارسال نتایج ...
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--success);" id="stat-correct">0</div>
+                <div class="stat-label">پاسخ صحیح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--danger);" id="stat-wrong">0</div>
+                <div class="stat-label">پاسخ غلط</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" style="color: var(--warning);" id="stat-unanswered">0</div>
+                <div class="stat-label">صفر / بی‌پاسخ</div>
+            </div>
+        </div>
+
+        <div class="summary-title">خلاصه ۲۰ سوال آزمون:</div>
+        <div class="review-section" id="review-container"></div>
+    </div>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9jyXu8yoUMcoClURZRCPl4HA9Dx8S9GJtfoBozLX03AiwnITcqsmVLR9DnT1XHwvS/exec";
+    // بازه فعال بودن آزمون: امروز 25 آذر ۱۴۰۵ از ساعت 20:00 تا فردا ساعت 20 (به وقت ایران)
+    const EXAM_START_ISO = "2026-12-16T20:00:00+03:30";
+    const EXAM_END_ISO   = "2026-12-17T20:00:00+03:30";
+    const EXAM_SESSION_KEY = "active_exam_session_7th_payam_d6_v1";
+    const MAX_ATTEMPTS = 2;
+
+const authorizedStudents = {
+    // --- ۱. پایه هشتم - شعبه ۸۳ - زبان عربی ۲ ---
+    "2920875981": { name: "احمدزاده مهیار", father: "" },
+    "2920878808": { name: "احمدزاده کلتیه قرمیش محمد", father: "" },
+    "2920881272": { name: "بهرامی سارو", father: "" },
+    "6390133065": { name: "پوراحمدی مازیار", father: "" },
+    "2920892703": { name: "جمال زاده پژمان", father: "" },
+    "2920884867": { name: "جهانی کاویان", father: "" },
+    "2920893173": { name: "حسن زاده متین", father: "" },
+    "2920895613": { name: "خضریان ماردین", father: "" },
+    "2920872958": { name: "دامیار امید", father: "" },
+    "2920898442": { name: "رحیمی آریا", father: "" },
+    "2920882376": { name: "رحیمی محمد", father: "" },
+    "2920891499": { name: "رستم زاده علی", father: "" },
+    "2920897802": { name: "رسولی تازه قلعه فرزاد", father: "" },
+    "6390133081": { name: "سلطانی کل تپه قرمیش محمد", father: "" },
+    "2920905279": { name: "شاه کرمی سید محمد", father: "" },
+    "2920872346": { name: "شاه محمدی بنیامین", father: "" },
+    "2920895842": { name: "شکری امین", father: "" },
+    "2920870742": { name: "صوفیانی قازانلو دیار", father: "" },
+    "2920879936": { name: "عبداله پور کارزان", father: "" },
+    "2920884271": { name: "عبدیان مهیار", father: "" },
+    "2920885014": { name: "عزیزی آلان", father: "" },
+    "2920903871": { name: "فتاحی قباغکندی شارو", father: "" },
+    "2920872761": { name: "فیضی آرتین", father: "" },
+    "2920877305": { name: "قادری وریا", father: "" },
+    "2930434015": { name: "کرمی خواجلو پدرام", father: "" },
+    "2920900242": { name: "کریم زاده ماهان", father: "" },
+    "3850462293": { name: "مرادی محمد", father: "" },
+    "2920888463": { name: "مقدم مبین", father: "" },
+    "2920885774": { name: "نادری هورام", father: "" },
+    "283": { name: "سمکو ", father: "" },
+    "2920886691": { name: "نوری زاد محمد", father: "" },
+
+    // --- ۲. پایه هشتم - شعبه ۸۳ - معارف اسلامی ۲ ---
+    "2920875981": { name: "احمدزاده مهیار", father: "" },
+    "2920878808": { name: "احمدزاده کلتپه قرمیش محمد", father: "" },
+    "2920881272": { name: "بهرامی سارو", father: "" },
+    "6390133065": { name: "پوراحمدی مازیار", father: "" },
+    "2920892703": { name: "جمال زاده پژمان", father: "" },
+    "2920884867": { name: "جهانی کاویان", father: "" },
+    "2920893173": { name: "حسن زاده متین", father: "" },
+    "2920895613": { name: "خضریان ماردین", father: "" },
+    "2920872958": { name: "دامیار امید", father: "" },
+    "2920898442": { name: "رحیمی آریا", father: "" },
+    "2920882376": { name: "رحیمی محمد", father: "" },
+    "2920891499": { name: "رستم زاده علی", father: "" },
+    "2920897802": { name: "رسولی تازه قلعه فرزاد", father: "" },
+    "6390133081": { name: "سلطانی کل تپه قرمیش محمد", father: "" },
+    "2920905279": { name: "شاه کرمی سید محمد", father: "" },
+    "2920872346": { name: "شاه محمدی بنیامین", father: "" },
+    "2920895842": { name: "شکری امین", father: "" },
+    "2920870742": { name: "صوفیانی قازانلو دیار", father: "" },
+    "2920879936": { name: "عبداله پور کارزان", father: "" },
+    "2920884271": { name: "عبدیان مهیار", father: "" },
+    "2920885014": { name: "عزیزی آلان", father: "" },
+    "2920903871": { name: "فتاحی قباغکندی شارو", father: "" },
+    "2920872761": { name: "فیضی آرتین", father: "" },
+    "2920877305": { name: "قادری وریا", father: "" },
+    "2930434015": { name: "کرمی خواجلو پدرام", father: "" },
+    "2920900242": { name: "کریم زاده ماهان", father: "" },
+    "3850462293": { name: "مرادی محمد", father: "" },
+    "2920888463": { name: "مقدم مبین", father: "" },
+    "2920885774": { name: "نادری هورام", father: "" },
+    "283": { name: "سمکو ", father: "" },
+    "2920886691": { name: "نوری زاد محمد", father: "" },
+
+    // --- ۳. پایه هشتم - شعبه ۸۵ - زبان عربی ۲ ---
+    "2920868799": { name: "آرامش آراس", father: "" },
+    "2920893653": { name: "اسفندیاری کومار", father: "" },
+    "2920889656": { name: "امینی خاتون آباد مبین", father: "" },
+    "2930433876": { name: "پیری باغچه میشه محمد", father: "" },
+    "6580510145": { name: "پیمان محمدرضا", father: "" },
+    "2920884778": { name: "جباری راد آرشام", father: "" },
+    "2920901559": { name: "حسین پور محمد", father: "" },
+    "6390132131": { name: "رحمان زاده اقدم فرزاد", father: "" },
+    "2920906631": { name: "رستگار شهرام", father: "" },
+    "2920881711": { name: "روشن ضمیر سروش", father: "" },
+    "2920896911": { name: "سلیمانی آکار", father: "" },
+    "2920910256": { name: "شنگه کاویان", father: "" },
+    "2920898817": { name: "عزیزی امیرحسین", father: "" },
+    "2920876937": { name: "فرامرزی ساواش", father: "" },
+    "2920880446": { name: "قادرپور شاهین", father: "" },
+    "2920834983": { name: "قرنی پور آلان", father: "" },
+    "2920860224": { name: "کریم سبحان محمد", father: "" },
+    "2920876570": { name: "گردالی یاسین", father: "" },
+    "2920897721": { name: "مرادی محمد", father: "" },
+    "285": { name: "سمکو ", father: "" },
+    "2920895771": { name: "معروفی اقدم متین", father: "" },
+
+    // --- ۴. پایه هشتم - شعبه ۸۲ - زبان عربی ۲ ---
+    "2920889990": { name: "احمدی اقدم شایان", father: "" },
+    "2920906208": { name: "اسماعیل زاده آریان", father: "" },
+    "2920898213": { name: "امامی سروش", father: "" },
+    "2920896814": { name: "بیرونی سهیل", father: "" },
+    "2920888935": { name: "پرورش مانی", father: "" },
+    "2920906119": { name: "پور سلطان قازانلو دیار", father: "" },
+    "2920869434": { name: "پیروت پور ماهان", father: "" },
+    "6390128851": { name: "توکلی شایان", father: "" },
+    "2920908601": { name: "جهان دیده شایان", father: "" },
+    "2920902407": { name: "خبیره محمد", father: "" },
+    "2920889028": { name: "رادمان آمیار", father: "" },
+    "2920897004": { name: "رحمن نژاد متین", father: "" },
+    "2920907336": { name: "زبردست کاروان", father: "" },
+    "6390129912": { name: "زمانی ماهان", father: "" },
+    "2920892754": { name: "سلیمانی شاهین", father: "" },
+    "2920906275": { name: "سوسنی اهورا", father: "" },
+    "2920888110": { name: "شهرویرانی ماردین", father: "" },
+    "2920875507": { name: "شیخ شرفی آکام", father: "" },
+    "2920879529": { name: "عزیزی علی رضا", father: "" },
+    "2920881310": { name: "علی پور سارو", father: "" },
+    "2920907271": { name: "فتاحی مادیار", father: "" },
+    "2920882961": { name: "قادرپناه بردیا", father: "" },
+    "2920902326": { name: "قاسمی محمد", father: "" },
+    "2920882211": { name: "مجاور محمد", father: "" },
+    "2920872362": { name: "مرادیان محمد", father: "" },
+    "2920898590": { name: "مصطفی مامش محمد", father: "" },
+    "3751033130": { name: "مهربان آرتین", father: "" },
+    "282": { name: "سمکو ", father: "" },
+    "2920880268": { name: "یار محمدی دیار", father: "" },
+
+    // --- ۵. پایه هشتم - شعبه ۸۲ - معارف اسلامی ۲ ---
+    "2920889990": { name: "احمدی اقدم شایان", father: "" },
+    "2920906208": { name: "اسماعیل زاده آریان", father: "" },
+    "2920898213": { name: "امامی سروش", father: "" },
+    "2920896814": { name: "بیرونی سهیل", father: "" },
+    "2920888935": { name: "پرورش مانی", father: "" },
+    "2920906119": { name: "پور سلطان قازانلو دیار", father: "" },
+    "2920869434": { name: "پیروت پور ماهان", father: "" },
+    "6390128851": { name: "توکلی شایان", father: "" },
+    "2920908601": { name: "جهان دیده شایان", father: "" },
+    "2920902407": { name: "خبیره محمد", father: "" },
+    "2920889028": { name: "رادمان آمیار", father: "" },
+    "2920897004": { name: "رحمن نژاد متین", father: "" },
+    "2920907336": { name: "زبردست کاروان", father: "" },
+    "6390129912": { name: "زمانی ماهان", father: "" },
+    "2920892754": { name: "سلیمانی شاهین", father: "" },
+    "2920906275": { name: "سوسنی اهورا", father: "" },
+    "2920888110": { name: "شهرویرانی ماردین", father: "" },
+    "2920875507": { name: "شیخ شرفی آکام", father: "" },
+    "2920879529": { name: "عزیزی علی رضا", father: "" },
+    "2920881310": { name: "علی پور سارو", father: "" },
+    "2920907271": { name: "فتاحی مادیار", father: "" },
+    "2920882961": { name: "قادرپناه بردیا", father: "" },
+    "2920902326": { name: "قاسمی محمد", father: "" },
+    "2920882211": { name: "مجاور محمد", father: "" },
+    "2920872362": { name: "مرادیان محمد", father: "" },
+    "2920898590": { name: "مصطفی مامش محمد", father: "" },
+    "3751033130": { name: "مهربان آرتین", father: "" },
+    "282": { name: "سمکو ", father: "" },
+    "2920880268": { name: "یار محمدی دیار", father: "" },
+
+    // --- ۶. پایه هشتم - شعبه ۸۴ - زبان عربی ۲ ---
+    "2920872613": { name: "آخش مهیار", father: "" },
+    "2920899651": { name: "ابراهیم زاده ماهان", father: "" },
+    "2920899287": { name: "استاد احمدی کیان", father: "" },
+    "2920909800": { name: "استی پیشوا", father: "" },
+    "2920909703": { name: "اسوار بی بی کند آکام", father: "" },
+    "6390131437": { name: "بهرامی ژیار", father: "" },
+    "2920908006": { name: "بیننده پویا", father: "" },
+    "2920877240": { name: "پژومان محمد", father: "" },
+    "2920875515": { name: "خاطر ویسی پرهام", father: "" },
+    "2920880500": { name: "خانبابانی میلاد", father: "" },
+    "2920909495": { name: "خبیره آروین", father: "" },
+    "2920840177": { name: "خرمی سار قمیش شهروز", father: "" },
+    "2920909916": { name: "دیر فلک سامین", father: "" },
+    "2920875213": { name: "رحیمی مانی", father: "" },
+    "6390131666": { name: "رضائی سربرز", father: "" },
+    "2920881701": { name: "ریانی کیهان", father: "" },
+    "2920883666": { name: "سلطان پور ژیار", father: "" },
+    "6390129858": { name: "شریف پور کومار", father: "" },
+    "6390129750": { name: "طال مبین", father: "" },
+    "2920865196": { name: "کاکه رش شاهو", father: "" },
+    "2920902938": { name: "مقدم آریا", father: "" },
+    "2920898191": { name: "موسی زاده متین", father: "" },
+    "2920906951": { name: "مولودی محمد", father: "" },
+    "2920869231": { name: "میکائیلی امیر علی", father: "" },
+    "6390130244": { name: "مینه داود محمد", father: "" },
+    "2920879626": { name: "نادرینگی کندی پارسا", father: "" },
+    "284": { name: "سمکو ", father: "" },
+    "2920861808": { name: "هیکلی شایان", father: "" },
+
+    // --- ۷. پایه هفتم - شعبه ۷۳ - معارف اسلامی ۱ ---
+    "2920915614": { name: "ابراهیم زاده کارزان", father: "" },
+    "2920936999": { name: "ابراهیمی سهیل", father: "" },
+    "2920915551": { name: "احمدی محمد", father: "" },
+    "2920931921": { name: "اسماعیلی دانیال", father: "" },
+    "2920911619": { name: "بایزیدی ینگی کند پارسا", father: "" },
+    "2920943642": { name: "بختیاری محمد", father: "" },
+    "2920936271": { name: "پاپژ ماهان", father: "" },
+    "2920932888": { name: "پیری حصار محمد", father: "" },
+    "2920914871": { name: "تاره کارو", father: "" },
+    "2920946897": { name: "حسین زاده بردیا", father: "" },
+    "2920941445": { name: "حسین زاده فرید", father: "" },
+    "2920925921": { name: "حسینی ایمان", father: "" },
+    "2920941992": { name: "خدری نیما", father: "" },
+    "2920931792": { name: "خسروی مهیار", father: "" },
+    "2920936761": { name: "داغدار میلاد", father: "" },
+    "6390134592": { name: "دیورای اردلان", father: "" },
+    "2861071605": { name: "رحمان پور ریژوان", father: "" },
+    "2920928856": { name: "رحیمی پارسا", father: "" },
+    "2920905023": { name: "سلیمان زاده پیشوا", father: "" },
+    "2920921142": { name: "شریف زاده کامیار", father: "" },
+    "6390134037": { name: "شفره کارزان", father: "" },
+    "2920951769": { name: "شکاک امید", father: "" },
+    "2920918664": { name: "عزیزی آژوان", father: "" },
+    "2920867423": { name: "علی پور بی بی کند محمد", father: "" },
+    "2920950495": { name: "غفوری مهیار", father: "" },
+    "2920920529": { name: "فیضی پور بروا", father: "" },
+    "2920930303": { name: "کواسی سارو", father: "" },
+    "2920952331": { name: "مام مصطفی نچیروان", father: "" },
+    "2920941844": { name: "محمد نژادیان چوپانی سیاوش", father: "" },
+    "2920927361": { name: "معروفی انور ندیم", father: "" },
+    "6390137494": { name: "مولانی مادیار", father: "" },
+    "2920940716": { name: "مینه قویطاسی آرتین", father: "" },
+    "6390135823": { name: "نصراله زاده محمد", father: "" },
+    "273": { name: "سمکو ", father: "" },
+    "2930434481": { name: "یوسفی زانیار", father: "" },
+
+    // --- ۸. پایه هفتم - شعبه ۷۱ - معارف اسلامی ۱ ---
+    "2920951491": { name: "آتشکار ایمان", father: "" },
+    "2920952986": { name: "آقایاری قاریاغدی محمدرضا", father: "" },
+    "2920912569": { name: "احمد پور دیار", father: "" },
+    "2861082615": { name: "امیر علی زاده ژیار", father: "" },
+    "2920930893": { name: "اوج بگ متین", father: "" },
+    "6770100592": { name: "باقری زانا", father: "" },
+    "2920927213": { name: "بهرامی محمد", father: "" },
+    "2920946730": { name: "بهرامی قرمیش سیوان", father: "" },
+    "2920921584": { name: "تمدن فرزیا", father: "" },
+    "2920912917": { name: "حاجی ماهان", father: "" },
+    "2920949489": { name: "حاجی باپیرپور احسان", father: "" },
+    "2920945874": { name: "خلیلی محمد", father: "" },
+    "2920940643": { name: "دانشور پرهام", father: "" },
+    "2920924788": { name: "زاهدی شایان", father: "" },
+    "2920941585": { name: "سررای محمد", father: "" },
+    "2920908146": { name: "شاربان سینا", father: "" },
+    "2920886878": { name: "صالحی سهیل", father: "" },
+    "2920938525": { name: "عباسی مهیار", father: "" },
+    "2920914774": { name: "عزیزی اقدم محمد", father: "" },
+    "2920932101": { name: "فربخش سامیار", father: "" },
+    "2920914758": { name: "فیضی سارو", father: "" },
+    "2920914741": { name: "فیضی سیوان", father: "" },
+    "2920927574": { name: "قریشی آذر متین", father: "" },
+    "2920916416": { name: "قلیج امین", father: "" },
+    "2920953419": { name: "کرده متین", father: "" },
+    "2920840819": { name: "کریم فتاحی محمد", father: "" },
+    "2920922742": { name: "لشگری اقدم محمد", father: "" },
+    "2920951238": { name: "مام عزیزی سامی", father: "" },
+    "2920941682": { name: "مام عزیزی نیما", father: "" },
+    "2920927851": { name: "مددجو ماهان", father: "" },
+    "2920928295": { name: "مرادی آژوان", father: "" },
+    "2920929984": { name: "مصطفی زاده یاسر", father: "" },
+    "2920922424": { name: "مولودی آذرنژاد آرش", father: "" },
+    "6390136961": { name: "مینه قویطاسی محمد", father: "" },
+    "6390133537": { name: "نظامی سید کارو", father: "" },
+    "271": { name: "سمکو ", father: "" },
+    "2920912471": { name: "یوسفی ماهان", father: "" },
+
+    // --- ۹. پایه هفتم - شعبه ۷۱ - قرآن ۱ ---
+    "2920951491": { name: "آتشکار ایمان", father: "" },
+    "2920952986": { name: "آقایاری قاریاغدی محمدرضا", father: "" },
+    "2920912569": { name: "احمد پور دیار", father: "" },
+    "2861082615": { name: "امیر علی زاده ژیار", father: "" },
+    "2920930893": { name: "اوج بگ متین", father: "" },
+    "6770100592": { name: "باقری زانا", father: "" },
+    "2920927213": { name: "بهرامی محمد", father: "" },
+    "2920946730": { name: "بهرامی قرمیش سیوان", father: "" },
+    "2920921584": { name: "تمدن فرزیا", father: "" },
+    "2920912917": { name: "حاجی ماهان", father: "" },
+    "2920949489": { name: "حاجی باپیرپور احسان", father: "" },
+    "2920945874": { name: "خلیلی محمد", father: "" },
+    "2920940643": { name: "دانشور پرهام", father: "" },
+    "2920924788": { name: "زاهدی شایان", father: "" },
+    "2920941585": { name: "سررای محمد", father: "" },
+    "2920908146": { name: "شاربان سینا", father: "" },
+    "2920886878": { name: "صالحی سهیل", father: "" },
+    "2920938525": { name: "عباسی مهیار", father: "" },
+    "2920914774": { name: "عزیزی اقدم محمد", father: "" },
+    "2920932101": { name: "فربخش سامیار", father: "" },
+    "2920914758": { name: "فیضی سارو", father: "" },
+    "2920914741": { name: "فیضی سیوان", father: "" },
+    "2920927574": { name: "قریشی آذر متین", father: "" },
+    "2920916416": { name: "قلیج امین", father: "" },
+    "2920953419": { name: "کرده متین", father: "" },
+    "2920840819": { name: "کریم فتاحی محمد", father: "" },
+    "2920922742": { name: "لشگری اقدم محمد", father: "" },
+    "2920951238": { name: "مام عزیزی سامی", father: "" },
+    "2920941682": { name: "مام عزیزی نیما", father: "" },
+    "2920927851": { name: "مددجو ماهان", father: "" },
+    "2920928295": { name: "مرادی آژوان", father: "" },
+    "2920929984": { name: "مصطفی زاده یاسر", father: "" },
+    "2920922424": { name: "مولودی آذرنژاد آرش", father: "" },
+    "6390136961": { name: "مینه قویطاسی محمد", father: "" },
+    "6390133537": { name: "نظامی سید کارو", father: "" },
+    "271": { name: "سمکو ", father: "" },
+    "2920912471": { name: "یوسفی ماهان", father: "" },
+
+    // --- ۱۰. پایه هفتم - شعبه ۷۵ - معارف اسلامی ۱ ---
+    "6390135424": { name: "ابراهیمی آروین", father: "" },
+    "2920944908": { name: "احمد دوژن هاوری", father: "" },
+    "2920946651": { name: "احمدزاده فرد آرسام", father: "" },
+    "2930443359": { name: "استاد قادری شاهین", father: "" },
+    "2920939432": { name: "اشگرف محمد", father: "" },
+    "2920933442": { name: "امین نژاد شهروز", father: "" },
+    "2920946021": { name: "امینی آرتین", father: "" },
+    "3721832337": { name: "بدری هاوری", father: "" },
+    "2920926640": { name: "بهرامی کلتپه قرمیش محمد", father: "" },
+    "2920945548": { name: "تاره آرتین", father: "" },
+    "2920945432": { name: "جوانمردی متین", father: "" },
+    "2920888315": { name: "حسنی آریا", father: "" },
+    "2920919393": { name: "حمزه زاده مبین", father: "" },
+    "2920911694": { name: "خلیلی آلان", father: "" },
+    "2920926731": { name: "دانه زن ماهان", father: "" },
+    "2920916726": { name: "رحمانی آذر هامان", father: "" },
+    "6390138180": { name: "شریف پور کیان", father: "" },
+    "2920928521": { name: "شهاب الدین دانیال", father: "" },
+    "2920933914": { name: "شهرویرانی سیوان", father: "" },
+    "2920947931": { name: "عبداله نژاد دانا", father: "" },
+    "2920916874": { name: "عزیزی اقدم ویهان", father: "" },
+    "2920920162": { name: "علیزاده امین", father: "" },
+    "2920921916": { name: "گردالی زکریا", father: "" },
+    "6390137516": { name: "گل محمدی کلتپه قرمیش کومار", father: "" },
+    "2920921630": { name: "لطفی سارو", father: "" },
+    "2920922084": { name: "محمد حسن زاده پیشوا", father: "" },
+    "2920950843": { name: "محمدی ژیار", father: "" },
+    "2961235790": { name: "مرادی محمد", father: "" },
+    "2920937391": { name: "مرادی اصل میلاد", father: "" },
+    "2920923900": { name: "مصطفی پور آیهان", father: "" },
+    "6390137001": { name: "مصطفی زاده کسرا", father: "" },
+    "275": { name: "سمکو ", father: "" },
+    "2920912021": { name: "ملاویسه محمد", father: "" },
+
+    // --- ۱۱. پایه هفتم - شعبه ۷۲ - معارف اسلامی ۱ ---
+    "2920916785": { name: "آرمان مبین", father: "" },
+    "6390135130": { name: "آشوری ماهان", father: "" },
+    "2920953338": { name: "اکرم سرا کاویان", father: "" },
+    "2920947982": { name: "امین علی آبادی کومار", father: "" },
+    "2920929992": { name: "بازیار سامیار", father: "" },
+    "2920928953": { name: "بایزیدی ماردین", father: "" },
+    "2920945823": { name: "پیشدادی سلیمان آباد پارسا", father: "" },
+    "2890701093": { name: "تاشه عرفان", father: "" },
+    "2920934449": { name: "جهانگر متین", father: "" },
+    "2920953362": { name: "حاجی احمدی دانا", father: "" },
+    "6390134622": { name: "حسین زاده چیا", father: "" },
+    "2920922181": { name: "خادمی احمد آباد ماتیار", father: "" },
+    "2920914928": { name: "دشتی کسرا", father: "" },
+    "2743701889": { name: "راد مرد مسکین ابراهیم", father: "" },
+    "6390134010": { name: "رسولی ماردین", father: "" },
+    "2920929615": { name: "سورانه هژیر", father: "" },
+    "2920927159": { name: "شکاک محمد", father: "" },
+    "2920915681": { name: "صوفی قربانی کلتپه قرمیش کیان", father: "" },
+    "2930447591": { name: "ظهرابی متین", father: "" },
+    "2920942387": { name: "عبداله پور روژمان", father: "" },
+    "2920935356": { name: "عزیززاده محمد", father: "" },
+    "6390136927": { name: "عزیزی اشکان", father: "" },
+    "6390136935": { name: "عزیزی شایان", father: "" },
+    "2940367876": { name: "فرح افزون ماردین", father: "" },
+    "2920937820": { name: "کاکانی محمد", father: "" },
+    "2920915169": { name: "کاوانی آرین", father: "" },
+    "2920937502": { name: "گندمی ساتیار", father: "" },
+    "2961213738": { name: "مام محمودی سید حسین", father: "" },
+    "6390134274": { name: "مجیدی قاری محمد", father: "" },
+    "2920927957": { name: "محمد امینی مبین", father: "" },
+    "2920923692": { name: "محمد پورمرنه پارسا", father: "" },
+    "2920915878": { name: "ملاویسه یادگار", father: "" },
+    "2920917293": { name: "مولودزاده مؤمن", father: "" },
+    "2920920987": { name: "ولی زاده قوزلو محمد", father: "" },
+    "272": { name: "سمکو ", father: "" },
+    "2920951191": { name: "یزدانیان قازانلو آژوان", father: "" },
+
+    // --- ۱۲. پایه هفتم - شعبه ۷۲ - قرآن ۱ ---
+    "2920916785": { name: "آرمان مبین", father: "" },
+    "6390135130": { name: "آشوری ماهان", father: "" },
+    "2920953338": { name: "اکرم سرا کاویان", father: "" },
+    "2920947982": { name: "امین علی آبادی کومار", father: "" },
+    "2920929992": { name: "بازیار سامیار", father: "" },
+    "2920928953": { name: "بایزیدی ماردین", father: "" },
+    "2920945823": { name: "پیشدادی سلیمان آباد پارسا", father: "" },
+    "2890701093": { name: "تاشه عرفان", father: "" },
+    "2920934449": { name: "جهانگر متین", father: "" },
+    "2920953362": { name: "حاجی احمدی دانا", father: "" },
+    "6390134622": { name: "حسین زاده چیا", father: "" },
+    "2920922181": { name: "خادمی احمد آباد ماتیار", father: "" },
+    "2920914928": { name: "دشتی کسرا", father: "" },
+    "2743701889": { name: "راد مرد مسکین ابراهیم", father: "" },
+    "6390134010": { name: "رسولی ماردین", father: "" },
+    "2920929615": { name: "سورانه هژیر", father: "" },
+    "2920927159": { name: "شکاک محمد", father: "" },
+    "2920915681": { name: "صوفی قربانی کلتپه قرمیش کیان", father: "" },
+    "2930447591": { name: "ظهرابی متین", father: "" },
+    "2920942387": { name: "عبداله پور روژمان", father: "" },
+    "2920935356": { name: "عزیززاده محمد", father: "" },
+    "6390136927": { name: "عزیزی اشکان", father: "" },
+    "6390136935": { name: "عزیزی شایان", father: "" },
+    "2940367876": { name: "فرح افزون ماردین", father: "" },
+    "2920937820": { name: "کاکانی محمد", father: "" },
+    "2920915169": { name: "کاوانی آرین", father: "" },
+    "2920937502": { name: "گندمی ساتیار", father: "" },
+    "2961213738": { name: "مام محمودی سید حسین", father: "" },
+    "6390134274": { name: "مجیدی قاری محمد", father: "" },
+    "2920927957": { name: "محمد امینی مبین", father: "" },
+    "2920923692": { name: "محمد پورمرنه پارسا", father: "" },
+    "2920915878": { name: "ملاویسه یادگار", father: "" },
+    "2920917293": { name: "مولودزاده مؤمن", father: "" },
+    "2920920987": { name: "ولی زاده قوزلو محمد", father: "" },
+    "272": { name: "سمکو ", father: "" },
+    "2920951191": { name: "یزدانیان قازانلو آژوان", father: "" }
+};
+
+    function normalizeDigits(str) {
+        const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+        const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+        return str.trim()
+            .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+            .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+    }
+
+    function toFaDigits(val) {
+        const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        return String(val).replace(/\d/g, d => persianDigits[Number(d)]);
+    }
+
+    function getAttemptsKey(code) {
+        return "exam_attempts_7th_payam_d6_" + code;
+    }
+
+    function getStudentAttempts(code) {
+        return Number(localStorage.getItem(getAttemptsKey(code)) || "0");
+    }
+
+    // مخزن سوالات با گزینه‌های انحرافی نزدیک‌تر و چالش‌برانگیزتر
+    const questionBank = [
+    {
+        "id": 201,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۷۹)",
+        "q": "با توجه به آیه «لَا تَأْيَسُوا مِنْ رَوْحِ اللَّهِ إِنَّهُ لَا يَأْيَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ»، چرا ناامیدی از رحمت خدا نشانه ضعف ایمان است؟",
+        "options": [
+            "زیرا انسان ناامید گمان می‌کند تلاش‌هایش بی‌نتیجه است و تنها به توانایی‌های محدود خود تکیه می‌کند.",
+            "زیرا ناامیدی به معنای کوچک شمردن قدرت خداوند بزرگ و مهربان است که ویژگی کافران به شمار می‌رود.",
+            "زیرا ناامیدی باعث می‌شود انسان دست از تفکر در عظمت جهان بردارد و به ناشکری دچار شود.",
+            "زیرا خداوند وعده یاری خود را تنها در صورتی عملی می‌سازد که انسان هیچ‌گونه نگرانی نداشته باشد."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 202,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۷۹)",
+        "q": "دانش‌آموزی در امتحان نمره خوبی نگرفته و می‌گوید: «دیگر هیچ کاری از دستم برنمی‌آید.» با توجه به درس ششم، بهترین راه برای بیرون آمدن از این حال چیست؟",
+        "options": [
+            "بپذیرد که هر فردی در برخی درس‌ها استعداد کمتری دارد و انرژی خود را روی درس‌های دیگر بگذارد.",
+            "فقط با دعا کردن از خداوند بخواهد در امتحان بعدی نمره بهتری به او بدهد تا نگرانی‌اش برطرف شود.",
+            "یادآوری بزرگی و یاری همیشگی خدا و تلاش دوباره با امید به رحمت او",
+            "از همکلاسی‌های موفق خود بخواهد به‌جای او برنامه‌ریزی کنند تا دیگر دچار اشتباه نشود."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 203,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۰)",
+        "q": "با توجه به مثال «ماشین زیبا و ایمن» در درس، چه رابطه‌ای میان «شناخت اثر» و «شناخت سازنده» وجود دارد؟",
+        "options": [
+            "هرچه اثری بزرگ‌تر، منظم‌تر و ارزشمندتر باشد، سازنده آن داناتر و تواناتر است.",
+            "اگر اثری پیچیده و زیبا باشد، نشان می‌دهد سازنده آن از ابزارهای پیشرفته‌تری استفاده کرده است.",
+            "شناخت کامل سازنده تنها زمانی ممکن است که تمام اجزای اثر را بتوانیم از نزدیک مشاهده کنیم.",
+            "ارزش یک اثر به زیبایی ظاهری آن است و ارتباط مستقیمی با میزان دانایی سازنده‌اش ندارد."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 204,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۰)",
+        "q": "نظم دقیق میلیاردها یاخته بدن و کار بی‌وقفه قلب، چه پیامی درباره آفریدگار انسان دارد؟",
+        "options": [
+            "یاخته‌های بدن انسان به‌طور مستقل و بدون نیاز به فرماندهی هماهنگ با یکدیگر کار می‌کنند.",
+            "پیچیدگی بدن انسان نشان می‌دهد که تنها موجود دارای نظم دقیق در طبیعت، انسان است.",
+            "آفریننده آن بسیار دانا و تواناست و هیچ‌چیز در آفرینش تصادفی نیست.",
+            "این نظم دقیق نتیجه سازگاری تدریجی بدن انسان با محیط طبیعی در طول زمان است."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 205,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۱)",
+        "q": "وقتی می‌دانیم خورشید ما تنها یکی از میلیون‌ها خورشید کهکشان است و میلیون‌ها کهکشان وجود دارد، چه تغییری در نگاه ما به خدا پدید می‌آید؟",
+        "options": [
+            "درمی‌یابیم انسان در برابر این جهان بیکران بسیار کوچک است و نیاز چندانی به تلاش فردی ندارد.",
+            "متوجه می‌شویم اداره این جهان گسترده نیازمند قوانین طبیعی پیچیده‌ای است که خودبه‌خود عمل می‌کنند.",
+            "درمی‌یابیم خدای آفریننده این جهان بیکران بسیار بزرگ‌تر از تصور ماست و هیچ مشکلی برای او بزرگ نیست.",
+            "احساس می‌کنیم زمین در میان میلیاردها ستاره بسیار ناچیز است و توجه ویژه‌ای به آن نمی‌شود."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 206,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۱)",
+        "q": "یکی از راه‌های اصلی بزرگ دانستن خدا کدام است؟",
+        "options": [
+            "گفتن اذکار و عبارات ستایش‌آمیز در هنگام روبه‌رو شدن با مشکلات سخت زندگی",
+            "تفکر در بزرگی و عظمت جهان هستی مانند آسمان پرستاره یا رشد یک گیاه",
+            "مقایسه توانایی‌های انسان‌ها با یکدیگر برای درک ناتوانی انسان در برابر طبیعت",
+            "مطالعه صرف نام کهکشان‌ها و ستارگان بدون توجه به هدف آفرینش آن‌ها"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 207,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۱)",
+        "q": "با توجه به آیه «هُوَ الَّذِي خَلَقَ لَكُمْ مَا فِي الْأَرْضِ جَمِيعًا»، انسان در برابر نعمت‌های زمین چه وظیفه‌ای دارد؟",
+        "options": [
+            "از نعمت‌های زمین تا حد امکان استفاده نکند تا منابع طبیعی برای آیندگان دست‌نخورده بماند.",
+            "شکرگزار خدا باشد و از نعمت‌ها درست و بدون اسراف استفاده کند.",
+            "تنها در پایان هر روز با زبان از خداوند به خاطر نعمت‌هایش سپاسگزاری نماید.",
+            "نعمت‌های زمین را به همان شکلی که هستند نگه دارد و در آن‌ها تغییری ایجاد نکند."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 208,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۲)",
+        "q": "چرا گفته می‌شود «شکر، ما را به یاد بدهکاریمان به خدا می‌اندازد» و این احساس چه اثری در رفتار ما دارد؟",
+        "options": [
+            "زیرا انسان در برابر نعمت‌ها ناتوان است و این احساس باعث ترس همیشگی از دست دادن نعمت‌ها می‌شود.",
+            "زیرا همه نعمت‌ها از اوست؛ این احساس ما را از غرور دور می‌کند و به اطاعت و استفاده درست از نعمت‌ها وامیدارد.",
+            "زیرا یادآوری بدهکاری به خدا موجب می‌شود انسان از لذت بردن از نعمت‌های دنیا چشم‌پوشی کند.",
+            "زیرا شکرگزاری زبانی جبران‌کننده تمام نعمت‌هایی است که خداوند در اختیار ما قرار داده است."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 209,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۲)",
+        "q": "چرا شیطان ناشکری انسان‌ها را نشانه اصلی موفقیت خود می‌داند؟",
+        "options": [
+            "زیرا انسان ناشکر، خدا و نعمت‌هایش را فراموش می‌کند و پس از آن به‌راحتی به سمت گناه می‌رود.",
+            "زیرا انسان ناشکر از نعمت‌های الهی کمتر استفاده می‌کند و دچار ضعف و ناتوانی می‌شود.",
+            "زیرا ناشکری باعث می‌شود انسان به جای تفکر در آفرینش، فقط به دنبال افزایش ثروت خود باشد.",
+            "زیرا انسان ناشکر در برابر دیگران احساس برتری می‌کند و دیگر نیازی به مشورت نمی‌بیند."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 210,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۲)",
+        "q": "با توجه به آیه «ثُمَّ لَآتِيَنَّهُمْ مِنْ بَيْنِ أَيْدِيهِمْ وَمِنْ خَلْفِهِمْ وَعَنْ أَيْمَانِهِمْ وَعَنْ شَمَائِلِهِمْ وَلَا تَجِدُ أَكْثَرَهُمْ شَاكِرِينَ»، هدف اصلی شیطان از هجوم به انسان از همه‌جهات چیست؟",
+        "options": [
+            "ایجاد ناامیدی در دل انسان‌ها تا تصور کنند خداوند آن‌ها را در مشکلات تنها گذاشته است.",
+            "تشویق انسان‌ها به بدگمانی نسبت به یکدیگر تا صفا و دوستی در جامعه از بین برود.",
+            "بازداشتن انسان‌ها از شکرگزاری خدا تا بیشترشان ناسپاس شوند.",
+            "منصرف کردن انسان‌ها از تفکر در آسمان‌ها و شگفتی‌های عالم خلقت."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 211,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۷۹ تا ۸۲)",
+        "q": "کدام گزینه ارتباط درست میان سه مفهوم «بزرگ دانستن خدا»، «امید» و «شکرگزاری» را بیان می‌کند؟",
+        "options": [
+            "تفکر در عظمت جهان، باعث می‌شود به بزرگی خدا پی ببریم، باور به بزرگی خدا ما را امیدوار نگه می‌دارد و این خدای بزرگ شایسته شکرگزاری است.",
+            "امیدواری باعث می‌شود نعمت‌های بیشتری به دست آوریم و در نتیجه به بزرگی خدا و شکرگزاری پی ببریم.",
+            "شکرگزاری زبانی ما را به تفکر در عظمت کهکشان‌ها می‌رساند و این تفکر موجب کاهش مشکلات زندگی می‌شود.",
+            "بزرگ دانستن خدا تنها از راه دوری از گناه حاصل می‌شود و ارتباط مستقیمی با امید و تفکر ندارد."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 212,
+        "type": "mcq",
+        "lesson": "درس ششم - احکام و بدگمانی (ص ۸۸)",
+        "q": "با توجه به آیه «يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ»، کدام مورد درباره حکم بدگمانی صحیح است؟",
+        "options": [
+            "فکری که فقط به ذهن خطور کند و به آن عمل نکنیم گناه نیست؛ اما باور کردن، به زبان آوردن و انتقال آن به دیگران حرام است.",
+            "خطور فکر بد به ذهن و باور کردن آن در دل گناه نیست؛ تنها زمانی حرام می‌شود که آن را در جمع بازگو کنیم.",
+            "هر گمان بدی که به ذهن انسان خطور کند، حتی اگر بلافاصله آن را از ذهن بیرون کنیم، گناه محسوب می‌شود.",
+            "باور کردن گمان بد درباره دیگران اشکالی ندارد به شرط آنکه بر اساس آن اقدامی علیه طرف مقابل انجام ندهیم."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 213,
+        "type": "mcq",
+        "lesson": "درس ششم - احکام و بدگمانی (ص ۸۸ و ۸۹)",
+        "q": "کیف پول دانش‌آموزی گم شده و او به همکلاسی‌اش که کنار کیفش نشسته بود شک کرده است. وظیفه شرعی و اخلاقی او چیست؟",
+        "options": [
+            "به دوستان نزدیک خود بگوید مراقب باشند، اما نامی از آن همکلاسی نبرد.",
+            "نباید این گمان را برای دیگران بازگو کند و کسی را متهم سازد، بلکه باید بدون تهمت موضوع را پیگیری کند.",
+            "از همکلاسی‌اش بخواهد در حضور چند نفر کیف خود را باز کند تا بی‌گناهی‌اش ثابت شود.",
+            "گمان خود را به صورت درگوشی به مبصر کلاس اطلاع دهد تا او موضوع را بررسی کند."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 214,
+        "type": "mcq",
+        "lesson": "درس ششم - احکام و بدگمانی (ص ۸۹)",
+        "q": "آسیب‌های فردی و اجتماعی بدگمانی به ترتیب کدام‌اند؟",
+        "options": [
+            "فردی: از بین رفتن اعتماد میان دوستان — اجتماعی: سلب آرامش و کشیده شدن افراد به گناه",
+            "فردی: گرفتن آرامش و کشاندن به گناه — اجتماعی: از بین بردن اعتماد و صفا و ایجاد کینه و دشمنی",
+            "فردی: دوری از تفکر در آفرینش — اجتماعی: کاهش همکاری در کارهای گروهی مدرسه",
+            "فردی: ایجاد غرور و خودبینی — اجتماعی: رواج اسراف و ناشکری در جامعه"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 215,
+        "type": "mcq",
+        "lesson": "درس ششم - احکام و بدگمانی (ص ۸۹)",
+        "q": "دوستتان در راه مدرسه به سلام شما پاسخ نداد. با توجه به حکم بدگمانی، بهترین برخورد چیست؟",
+        "options": [
+            "با سکوت از کنارش عبور کنم و صبر کنم تا خودش دلیل بی‌توجهی امروزش را توضیح دهد.",
+            "از دوست مشترکمان بپرسم که آیا او امروز از دست من ناراحت بوده یا خیر.",
+            "گمان بد نبرم و برای او عذر بتراشم که شاید صدایم را نشنیده یا حواسش جای دیگری بوده، و موضوع را برای دیگران بازگو نکنم.",
+            "فکر کنم حتماً از من دلخور است اما برای حفظ دوستی این گمان را به کسی نگویم."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 216,
+        "type": "mcq",
+        "lesson": "درس ششم - ایستگاه تفکر ۱ (ص ۸۱)",
+        "q": "کدام گزینه از نمونه‌های شگفتی‌های عالم آفرینش است که در ایستگاه تفکر ۱ به آن اشاره شده است؟",
+        "options": [
+            "طراحی و ساخت خودروهای پیشرفته و ایمن توسط مهندسان باتجربه",
+            "تشخیص میلیون‌ها رنگ توسط چشم انسان و مهاجرت پرندگان هزاران کیلومتر بدون نقشه",
+            "تلاش دانش‌آموزان برای حفظ نظم و پاکیزگی محیط مدرسه و کلاس",
+            "پیش‌بینی وضعیت آب‌وهوا با استفاده از تجهیزات مدرن هواشناسی"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 217,
+        "type": "mcq",
+        "lesson": "درس ششم - ایستگاه تفکر ۲ (ص ۸۳)",
+        "q": "کدام مورد نمونه‌ای از رفتارهای شکرآمیز در زندگی روزمره (ایستگاه تفکر ۲) محسوب می‌شود؟",
+        "options": [
+            "گفتن «الحمدلله» پس از هر وعده غذایی بدون توجه به میزان مصرف آب و نان",
+            "خودداری از استفاده از نعمت‌های طبیعی برای آنکه اسرافی صورت نگیرد",
+            "اسراف نکردن آب و غذا، تشکر زبانی از پدر و مادر و معلم، کمک به دیگران و خواندن نماز",
+            "تذکر مداوم به دیگران درباره صرفه‌جویی در مصرف آب و برق"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 219,
+        "type": "mcq",
+        "lesson": "درس ششم - خودت را امتحان کن (ص ۹۰)",
+        "q": "آیه «يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ...» انسان را از چه کاری باز می‌دارد؟",
+        "options": [
+            "غیبت و بدگویی پشت سر مؤمنان",
+            "گمان بد",
+            "تجسس در کارهای پنهان دیگران",
+            "تهمت زدن بدون داشتن شاهد"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 220,
+        "type": "mcq",
+        "lesson": "درس ششم - خودت را امتحان کن (ص ۹۰)",
+        "q": "نشانه اصلی موفقیت شیطان از دیدگاه قرآن و درس ششم چیست؟",
+        "options": [
+            "ناامیدی انسان‌ها از بخشش گناهان",
+            "بدگمانی انسان‌ها نسبت به یکدیگر",
+            "ناشکری انسان‌ها",
+            "بی‌توجهی به نظم عالم هستی"
+        ],
+        "answer": 2
+    },
+    {
+        "id": 221,
+        "type": "mcq",
+        "lesson": "درس ششم - خودت را امتحان کن (ص ۹۰)",
+        "q": "نچیروان هنگام سفر کردن با دقت به طبیعت اطراف خود می‌نگرد و به عظمت جهان فکر می‌کند. این کار چه نتیجه‌ای برایش دارد؟",
+        "options": [
+            "به عظمت و بزرگی خداوند پی می‌برد، ایمانش بیشتر می‌شود و او را شکرگزار خدا می‌کند.",
+            "درمی‌یابد که طبیعت دارای نظمی خودکار است که بدون نیاز به تغییر ادامه می‌یابد.",
+            "تنها آرامش ذهنی پیدا می‌کند و خستگی درس و مدرسه از تنش بیرون می‌رود.",
+            "متوجه می‌شود که انسان در برابر کوه‌ها و دریاها بسیار ناتوان است و کاری از دستش برنمی‌آید."
+        ],
+        "answer": 0
+    },
+    {
+        "id": 222,
+        "type": "mcq",
+        "lesson": "درس ششم - خودت را امتحان کن (ص ۹۰)",
+        "q": "کیفتان روی زمین افتاده و خاکی شده و همکلاسی‌تان کنار میزتان ایستاده است. بهترین طرز فکر چیست؟",
+        "options": [
+            "از او بپرسم چرا وقتی دیده کیفم افتاده زودتر آن را برنداشته است.",
+            "فکر کنم احتمالاً کیف را انداخته اما برای پرهیز از دعوا چیزی نگویم.",
+            "زود قضاوت نکنم؛ شاید کیف خودش افتاده یا کسی ناخواسته به آن خورده و شاید همکلاسی‌ام خواسته آن را بردارد.",
+            "با خود بگویم اگر کار او بوده باشد حتماً خودش عذرخواهی خواهد کرد."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 223,
+        "type": "mcq",
+        "lesson": "درس ششم - خودت را امتحان کن (ص ۹۰)",
+        "q": "زیر میز دوستتان پر از پوست میوه است. چگونه فکر می‌کنید؟",
+        "options": [
+            "به او تذکر دهم که قبل از آمدن معلم حتماً زباله‌های خود را جمع کند.",
+            "گمان نمی‌کنم کار اوست؛ ممکن است از قبل آنجا بوده یا کس دیگری ریخته باشد و با مهربانی کمک می‌کنم کلاس تمیز شود.",
+            "فکر کنم کار خودش بوده است، اما برای حفظ دوستی به روی او نیاورم.",
+            "از دانش‌آموزان ردیف جلو بپرسم چه کسی این پوست میوه‌ها را ریخته است."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 224,
+        "type": "mcq",
+        "lesson": "درس ششم - ایستگاه تفکر ۱ (ص ۸۱)",
+        "q": "چگونه می‌توان از شگفتی‌های آفرینش به عظمت خالق پی برد؟",
+        "options": [
+            "تنها با تفکر در نظم جهان و پیچیدگی خلقت انسان بدون اندیشیدن به سازنده آن‌ها.",
+            "هر اثر بزرگ و منظم، نشان‌دهنده سازنده‌ای داناتر و تواناتر از خود است؛ پس با تفکر در نظم و عظمت جهان به عظمت آفریننده‌اش پی می‌بریم.",
+            "فقط با حفظ کردن نام شگفتی‌های طبیعت که در کتاب درسی به آن‌ها اشاره شده است.",
+            "با مقایسه آثار ساخت دست بشر و نتیجه گرفتن اینکه انسان تواناترین موجود است."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 225,
+        "type": "mcq",
+        "lesson": "درس ششم - احکام و بدگمانی (ص ۸۸)",
+        "q": "بر اساس آیه «إِنَّ بَعْضَ الظَّنِّ إِثْمٌ»، چه زمانی یک فکر منفی درباره دیگران به گناه (حرام) تبدیل می‌شود؟",
+        "options": [
+            "به محض اینکه آن فکر منفی برای یک لحظه از ذهن ما عبور کند.",
+            "فقط زمانی که آن فکر را با صدای بلند در جمع مطرح کنیم.",
+            "زمانی که آن فکر را باور کنیم، به زبان بیاوریم یا به دیگران منتقل کنیم.",
+            "تنها در صورتی که طرف مقابل از گمان بد ما باخبر و ناراحت شود."
+        ],
+        "answer": 2
+    },
+    {
+        "id": 226,
+        "type": "mcq",
+        "lesson": "درس ششم - پرسش‌های متن (ص ۸۱ و ۸۲)",
+        "q": "آیه شریفه «هُوَ الَّذِي خَلَقَ لَكُمْ مَا فِي الْأَرْضِ جَمِيعًا» بر چه حقیقتی تأکید دارد؟",
+        "options": [
+            "همه نعمت‌های زمین تنها برای کسانی آفریده شده که شکرگزاری زبانی انجام می‌دهند.",
+            "همه آنچه در زمین است برای انسان آفریده شده و این امر وظیفه شکرگزاری و استفاده درست از نعمت‌ها را بر عهده او می‌گذارد.",
+            "انسان مالک مطلق زمین است و می‌تواند به هر میزان که مایل است از منابع آن بهره‌برداری کند.",
+            "آفرینش نعمت‌های زمین نشان می‌دهد که انسان هیچ نیازی به تلاش برای آبادانی ندارد."
+        ],
+        "answer": 1
+    },
+    {
+        "id": 301,
+        "type": "match",
+        "lesson": "درس ششم - آیات و پیام‌های محوری",
+        "q": "هر آیه قرآنی را به پیام یا مفهوم اصلی آن در درس ششم وصل کنید:",
+        "leftTitle": "آیه قرآنی",
+        "rightTitle": "پیام / مفهوم درس",
+        "leftItems": [
+            "لَا تَأْيَسُوا مِنْ رَوْحِ اللَّهِ...",
+            "هُوَ الَّذِي خَلَقَ لَكُمْ مَا فِي الْأَرْضِ جَمِيعًا",
+            "وَلَا تَجِدُ أَكْثَرَهُمْ شَاكِرِينَ",
+            "اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ"
+        ],
+        "rightItems": [
+            "آفرینش همه نعمت‌های زمین برای انسان و لزوم شکرگزاری",
+            "ناامیدی از رحمت خدا نشانه ضعف ایمان و ویژگی کافران است",
+            "پرهیز از بدگمانی و حرام بودن باور و بازگویی گمان بد",
+            "هدف اصلی شیطان، ناشکر کردن بیشتر انسان‌هاست"
+        ],
+        "correctMap": {
+            "0": 1,
+            "1": 0,
+            "2": 3,
+            "3": 2
+        },
+        "answerSummary": "لَا تَأْيَسُوا مِنْ رَوْحِ اللَّهِ←ناامیدی نشانه ضعف ایمان | خَلَقَ لَكُمْ مَا فِي الْأَرْضِ←آفرینش نعمت‌های زمین برای انسان | وَلَا تَجِدُ أَكْثَرَهُمْ شَاكِرِينَ←هدف شیطان: ناشکری انسان‌ها | اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ←پرهیز از بدگمانی"
+    },
+    {
+        "id": 302,
+        "type": "match",
+        "lesson": "درس ششم - موقعیت‌های اخلاقی و بدگمانی (ص ۸۸ تا ۹۰)",
+        "q": "هر موقعیت روزمره را به واکنش صحیح و بدون بدگمانی آن وصل کنید:",
+        "leftTitle": "موقعیت",
+        "rightTitle": "برخورد صحیح",
+        "leftItems": [
+            "گم شدن کیف پول کنار کیف همکلاسی",
+            "پاسخ ندادن دوست به سلام در راه مدرسه",
+            "افتادن و خاکی شدن کیف روی زمین",
+            "وجود پوست شکلات زیر میز دوست"
+        ],
+        "rightItems": [
+            "عذرتراشی (شاید نشنیده یا حواسش نبوده) و بازگو نکردن",
+            "پیگیری موضوع بدون تهمت زدن و بازگو کردن گمان",
+            "احتمال ریختن از قبل یا توسط فرد دیگر و کمک به تمیزی کلاس",
+            "پرهیز از قضاوت زودهنگام (شاید کسی ناخواسته خورده باشد)"
+        ],
+        "correctMap": {
+            "0": 1,
+            "1": 0,
+            "2": 3,
+            "3": 2
+        },
+        "answerSummary": "گم شدن کیف پول←پیگیری بدون تهمت | پاسخ ندادن به سلام←عذرتراشی | افتادن کیف←پرهیز از قضاوت زودهنگام | پوست شکلات←کمک به تمیزی بدون گمان بد"
+    },
+    {
+        "id": 303,
+        "type": "match",
+        "lesson": "درس ششم - شگفتی‌های آفرینش و شکرگزاری (ص ۸۰ تا ۸۳)",
+        "q": "هر مفهوم درس را به مصداق یا توضیح دقیق آن وصل کنید:",
+        "leftTitle": "مفهوم درس",
+        "rightTitle": "مصداق / توضیح",
+        "leftItems": [
+            "نظم در بدن انسان",
+            "شگفتی‌های عالم طبیعت",
+            "شکرگزاری عملی",
+            "بزرگ بودن آفریننده در کهکشان"
+        ],
+        "rightItems": [
+            "مهاجرت پرندگان بدون نقشه و لانه‌سازی شش‌ضلعی زنبور عسل",
+            "هماهنگی میلیاردها یاخته بدن و کار بی‌وقفه قلب",
+            "کوچک بودن مشکلات انسان در برابر خالق میلیون‌ها کهکشان",
+            "اسراف نکردن آب و غذا، کمک به دیگران و خواندن نماز"
+        ],
+        "correctMap": {
+            "0": 1,
+            "1": 0,
+            "2": 3,
+            "3": 2
+        },
+        "answerSummary": "نظم در بدن←میلیاردها یاخته و قلب | شگفتی طبیعت←مهاجرت پرندگان و زنبور عسل | شکرگزاری عملی←پرهیز از اسراف و نماز | کهکشان←کوچک بودن مشکلات در برابر خالق"
+    },
+    {
+        "id": 304,
+        "type": "match",
+        "lesson": "درس ششم - آثار و پیامدهای اخلاقی (ص ۸۲ و ۸۹)",
+        "q": "هر عامل اخلاقی را به پیامد فردی یا اجتماعی آن وصل کنید:",
+        "leftTitle": "عامل اخلاقی",
+        "rightTitle": "پیامد و نتیجه",
+        "leftItems": [
+            "شکرگزاری واقعی",
+            "ناشکری انسان",
+            "آسیب فردی بدگمانی",
+            "آسیب اجتماعی بدگمانی"
+        ],
+        "rightItems": [
+            "فراموشی خدا و نعمت‌ها و رفتن به‌راحتی به سمت گناه",
+            "دوری از غرور و یادآوری بدهکاری به خدا برای اطاعت از او",
+            "از بین رفتن اعتماد و صفا میان دوستان و پیدایش کینه و دشمنی",
+            "سلب آرامش از انسان و کشیده شدن به گناه"
+        ],
+        "correctMap": {
+            "0": 1,
+            "1": 0,
+            "2": 3,
+            "3": 2
+        },
+        "answerSummary": "شکرگزاری←دوری از غرور و اطاعت | ناشکری←فراموشی خدا و گناه | آسیب فردی بدگمانی←سلب آرامش | آسیب اجتماعی بدگمانی←از بین رفتن اعتماد و صفا"
+    },
+    {
+        "id": 401,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۷۹",
+        "q": "بر اساس آیه «إِنَّهُ لَا يَأْيَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ»، ناامیدی از رحمت خدا به معنای کوچک شمردن خدا و نشانه ضعف ایمان است.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 402,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۰",
+        "q": "رابطه میان «شناخت اثر» و «شناخت سازنده» به این صورت است که هرچه اثری منظم‌تر و ارزشمندتر باشد، سازنده آن داناتر و تواناتر است.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 403,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۱",
+        "q": "با توجه به وسعت کهکشان‌ها و وجود میلیون‌ها خورشید، مشکلات زندگی انسان بسیار بزرگ‌تر از تصور ما هستند.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 404,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۲",
+        "q": "شکرگزاری ما را به یاد بدهکاریمان به خدا می‌اندازد و این احساس باعث دوری ما از غرور می‌شود.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 405,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۲",
+        "q": "شیطان از همه‌جهات به انسان هجوم می‌آورد تا انسان‌ها را به شکرگزاری بیشتر تشویق کند.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 406,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۸",
+        "q": "هر فکری که درباره دیگران به ذهن ما خطور کند، حتی اگر به آن عمل نکنیم و به زبان نیاوریم، گناه و حرام است.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 407,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۸ و ۸۹",
+        "q": "اگر وسیله‌ای از ما گم شود و به کسی شک کنیم، بازگو کردن آن گمان برای دیگران حرام است زیرا آبروی او را می‌برد.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 408,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۹",
+        "q": "بدگمانی تنها آسیب فردی دارد و هیچ تأثیری بر اعتماد و دوستی میان افراد جامعه نمی‌گذارد.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 1
+    },
+    {
+        "id": 409,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۱",
+        "q": "تشخیص میلیون‌ها رنگ توسط چشم انسان و لانه‌سازی شش‌ضلعی زنبور عسل از نمونه‌های شگفتی‌های عالم آفرینش هستند.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    },
+    {
+        "id": 410,
+        "type": "tf",
+        "lesson": "درس ششم - ص ۸۹ و ۹۰",
+        "q": "در برخورد با رفتارهای مبهم اطرافیان (مانند پاسخ ندادن دوست به سلام)، بهترین کار عذرتراشی برای او و پرهیز از قضاوت زودهنگام است.",
+        "options": [
+            "صحیح است",
+            "غلط است"
+        ],
+        "answer": 0
+    }
+];
+
+    let currentStudent = null;
+    let selectedQuestions = [];
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+    let isExamActive = false;
+
+    let draggedLeftIdx = null;
+    let pickedLeftIdx = null;
+
+    const QUESTION_TIME_LIMIT = 60;
+    let timeLeft = QUESTION_TIME_LIMIT;
+    let questionTimerInterval = null;
+
+    const shieldEl = document.getElementById("screenshot-shield");
+    const resumeShieldBtn = document.getElementById("resume-after-shield-btn");
+
+    function triggerScreenshotShield() {
+        if (!isExamActive) return;
+        document.body.classList.add("anti-screenshot-active");
+        shieldEl.classList.add("visible");
+    }
+
+    function hideScreenshotShield() {
+        document.body.classList.remove("anti-screenshot-active");
+        shieldEl.classList.remove("visible");
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            requestAnimationFrame(() => drawMatchGlowLines());
+        }
+    }
+
+    resumeShieldBtn.addEventListener("click", hideScreenshotShield);
+
+    document.addEventListener("visibilitychange", () => {
+        if (isExamActive && document.hidden) {
+            triggerScreenshotShield();
+        }
+    });
+
+    window.addEventListener("blur", () => {
+        if (isExamActive) {
+            triggerScreenshotShield();
+        }
+    });
+
+    function saveExamProgress() {
+        if (!isExamActive || !currentStudent) return;
+        const state = {
+            student: currentStudent,
+            selectedQuestions: selectedQuestions,
+            userAnswers: userAnswers,
+            currentIndex: currentIndex
+        };
+        sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify(state));
+    }
+
+    function clearExamProgress() {
+        sessionStorage.removeItem(EXAM_SESSION_KEY);
+    }
+
+    function restoreExamProgress(code) {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        if (!raw) return false;
+
+        try {
+            const saved = JSON.parse(raw);
+            if (!saved || !saved.student || saved.student.code !== code) return false;
+            if (!Array.isArray(saved.selectedQuestions) || saved.selectedQuestions.length !== 20) return false;
+
+            currentStudent = saved.student;
+            selectedQuestions = saved.selectedQuestions;
+            userAnswers = Array.isArray(saved.userAnswers) && saved.userAnswers.length === 20
+                ? saved.userAnswers
+                : new Array(20).fill(null);
+            currentIndex = typeof saved.currentIndex === "number"
+                ? Math.min(Math.max(saved.currentIndex, 0), 19)
+                : 0;
+            isExamActive = true;
+
+            activateExamView();
+            renderQuestion(true);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function activateExamView() {
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            if (isExamActive) {
+                history.go(1);
+                alert('امکان بازگشت به صفحه قبل در حین آزمون وجود ندارد.');
+            }
+        };
+
+        document.getElementById('student-badge').textContent = toFaDigits(`${currentStudent.name} (نوبت ${currentStudent.attempt} از ${MAX_ATTEMPTS})`);
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+        if (isExamActive) {
+            saveExamProgress();
+            e.preventDefault();
+            e.returnValue = 'در صورت رفرش صفحه، پس از ورود مجدد به همین سوال بازمی‌گردید.';
+            return e.returnValue;
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (!isExamActive) return;
+
+        const keyLower = (e.key || "").toLowerCase();
+        const isPrintScreen = e.key === "PrintScreen" || e.keyCode === 44;
+        const isWinSnip = (e.metaKey || e.ctrlKey) && e.shiftKey && (keyLower === "s" || keyLower === "i" || keyLower === "j");
+        const isMacShot = e.metaKey && e.shiftKey && (keyLower === "3" || keyLower === "4" || keyLower === "5");
+        const isReloadOrSave = e.key === "F5" || ((e.ctrlKey || e.metaKey) && (keyLower === "r" || keyLower === "s" || keyLower === "p" || keyLower === "u"));
+
+        if (isPrintScreen || isWinSnip || isMacShot) {
+            e.preventDefault();
+            triggerScreenshotShield();
+            return;
+        }
+
+        if (isReloadOrSave) {
+            saveExamProgress();
+            e.preventDefault();
+        }
+    });
+
+    window.addEventListener('keyup', function (e) {
+        if (isExamActive && (e.key === "PrintScreen" || e.keyCode === 44)) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText("").catch(() => {});
+            }
+            triggerScreenshotShield();
+        }
+    });
+
+    document.addEventListener('copy', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function (e) {
+        if (isExamActive && !e.target.closest('.left-node')) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('contextmenu', function (e) {
+        if (isExamActive) e.preventDefault();
+    });
+
+    window.addEventListener('resize', () => {
+        if (isExamActive && selectedQuestions[currentIndex]?.type === "match") {
+            drawMatchGlowLines();
+        }
+    });
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function getRandomQuestions(bank, totalCount = 20) {
+        const matchTarget = Math.round(totalCount * 0.10); // ۱۰ درصد (در ۲۰ سوال: ۲ تا)
+        const tfTarget    = Math.round(totalCount * 0.20); // ۲۰ درصد (در ۲۰ سوال: ۴ تا)
+        const otherTarget = Math.max(0, totalCount - tfTarget - matchTarget); // ۷۰ درصد (در ۲۰ سوال: ۱۴ تا)
+
+        const matchPool = shuffleArray(bank.filter(q => q.type === "match"));
+        const tfPool    = shuffleArray(bank.filter(q => q.type === "tf"));
+        const otherPool = shuffleArray(bank.filter(q => q.type !== "match" && q.type !== "tf"));
+
+        const selectedMatch = matchPool.slice(0, matchTarget);
+        const selectedTf    = tfPool.slice(0, tfTarget);
+        const selectedOther = otherPool.slice(0, otherTarget);
+
+        // اگر در یکی از دسته‌ها سوال کافی نبود، کمبود را از سایر سوالات موجود جبران می‌کند
+        const picked = [...selectedOther, ...selectedTf, ...selectedMatch];
+        if (picked.length < totalCount) {
+            const pickedIds = new Set(picked.map(q => q.id));
+            const remaining = shuffleArray(bank.filter(q => !pickedIds.has(q.id)));
+            picked.push(...remaining.slice(0, totalCount - picked.length));
+        }
+
+        return shuffleArray(picked).slice(0, totalCount);
+    }
+
+    function showLoginError(msg) {
+        const el = document.getElementById('login-error');
+        el.textContent = toFaDigits(msg);
+        el.style.display = 'block';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!updateExamScheduleAndCountdown()) {
+            return;
+        }
+        const code = normalizeDigits(document.getElementById('studentCode').value);
+        const errorEl = document.getElementById('login-error');
+        errorEl.style.display = 'none';
+
+        if (!authorizedStudents[code]) {
+            showLoginError("این کد دانش‌آموزی در لیست مجاز این آزمون ثبت نشده است. لطفاً کد صحیح را وارد کنید.");
+            return;
+        }
+
+        const pastAttempts = getStudentAttempts(code);
+        if (pastAttempts >= MAX_ATTEMPTS) {
+            showLoginError(`شما حداکثر ${MAX_ATTEMPTS} بار مجاز به شرکت در این آزمون بوده‌اید و هر دو فرصت شما استفاده شده است.`);
+            return;
+        }
+
+        if (restoreExamProgress(code)) {
+            return;
+        }
+
+        currentStudent = {
+            code: code,
+            name: authorizedStudents[code].name,
+            father: authorizedStudents[code].father,
+            attempt: pastAttempts + 1
+        };
+
+        selectedQuestions = getRandomQuestions(questionBank, 20);
+        userAnswers = new Array(20).fill(null);
+        currentIndex = 0;
+        isExamActive = true;
+
+        saveExamProgress();
+        activateExamView();
+        renderQuestion(true);
+    });
+
+    function startQuestionTimer() {
+        clearInterval(questionTimerInterval);
+        timeLeft = QUESTION_TIME_LIMIT;
+        updateTimerUI();
+
+        questionTimerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerUI();
+
+            if (timeLeft <= 0) {
+                clearInterval(questionTimerInterval);
+                handleQuestionTimeout();
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        const timerDisplay = document.getElementById('timer-display');
+        const timerBadge = document.getElementById('timer-badge');
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 10) {
+            timerBadge.classList.add('warning');
+        } else {
+            timerBadge.classList.remove('warning');
+        }
+    }
+
+    function handleQuestionTimeout() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            submitExam();
+        }
+    }
+
+    function getTypeLabel(type) {
+        if (type === "match") return "وصل کردنی (درگ و دراپ)";
+        if (type === "tf") return "صحیح / غلط";
+        return "چهارگزینه‌ای";
+    }
+
+    function ensureMatchMap(q) {
+        if (typeof userAnswers[currentIndex] !== "object" || userAnswers[currentIndex] === null) {
+            userAnswers[currentIndex] = {};
+        }
+        return userAnswers[currentIndex];
+    }
+
+    function isMatchAnswerCorrect(q, mapObj) {
+        if (!mapObj || typeof mapObj !== "object") return false;
+        const keys = Object.keys(q.correctMap);
+        if (Object.keys(mapObj).length !== keys.length) return false;
+        return keys.every(k => Number(mapObj[k]) === Number(q.correctMap[k]));
+    }
+
+    function formatUserMatchSummary(q, mapObj) {
+        if (!mapObj || Object.keys(mapObj).length === 0) return "بدون اتصال";
+        return Object.keys(mapObj)
+            .sort((a, b) => Number(a) - Number(b))
+            .map(lIdx => `${q.leftItems[lIdx]}←${q.rightItems[mapObj[lIdx]]}`)
+            .join(" | ");
+    }
+
+    function connectMatchPair(leftIdx, rightIdx) {
+        const q = selectedQuestions[currentIndex];
+        const mapObj = ensureMatchMap(q);
+
+        Object.keys(mapObj).forEach(existingLeft => {
+            if (Number(mapObj[existingLeft]) === Number(rightIdx) && Number(existingLeft) !== Number(leftIdx)) {
+                delete mapObj[existingLeft];
+            }
+        });
+
+        if (Number(mapObj[leftIdx]) === Number(rightIdx)) {
+            delete mapObj[leftIdx];
+        } else {
+            mapObj[leftIdx] = Number(rightIdx);
+        }
+
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(q);
+    }
+
+    document.getElementById('clear-match-btn').addEventListener('click', () => {
+        userAnswers[currentIndex] = {};
+        pickedLeftIdx = null;
+        saveExamProgress();
+        renderMatchQuestion(selectedQuestions[currentIndex]);
+    });
+
+    function renderMatchQuestion(q) {
+        const mapObj = ensureMatchMap(q);
+        const leftCol = document.getElementById('match-left-col');
+        const rightCol = document.getElementById('match-right-col');
+
+        leftCol.innerHTML = `<div class="match-col-header">${q.leftTitle || "ستون اول"}</div>`;
+        rightCol.innerHTML = `<div class="match-col-header">${q.rightTitle || "ستون دوم"}</div>`;
+
+        q.leftItems.forEach((text, lIdx) => {
+            const isConnected = Object.prototype.hasOwnProperty.call(mapObj, lIdx);
+            const isPicked = pickedLeftIdx === lIdx;
+            const node = document.createElement('div');
+            node.className = `match-node left-node ${isConnected ? "connected" : ""} ${isPicked ? "picked" : ""}`;
+            node.dataset.leftIdx = lIdx;
+            node.draggable = true;
+            node.innerHTML = `
+                <span>${text}</span>
+                <span class="port-dot" data-port="left-${lIdx}"></span>
+            `;
+
+            node.addEventListener('dragstart', (e) => {
+                draggedLeftIdx = lIdx;
+                pickedLeftIdx = lIdx;
+                e.dataTransfer.setData('text/plain', String(lIdx));
+            });
+
+            node.addEventListener('click', () => {
+                pickedLeftIdx = (pickedLeftIdx === lIdx) ? null : lIdx;
+                renderMatchQuestion(q);
+            });
+
+            leftCol.appendChild(node);
+        });
+
+        q.rightItems.forEach((text, rIdx) => {
+            const isConnected = Object.values(mapObj).map(Number).includes(rIdx);
+            const node = document.createElement('div');
+            node.className = `match-node right-node ${isConnected ? "connected" : ""}`;
+            node.dataset.rightIdx = rIdx;
+            node.innerHTML = `
+                <span class="port-dot" data-port="right-${rIdx}"></span>
+                <span>${text}</span>
+            `;
+
+            node.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                node.classList.add('drag-over');
+            });
+
+            node.addEventListener('dragleave', () => {
+                node.classList.remove('drag-over');
+            });
+
+            node.addEventListener('drop', (e) => {
+                e.preventDefault();
+                node.classList.remove('drag-over');
+                const fromData = e.dataTransfer.getData('text/plain');
+                const sourceLeft = draggedLeftIdx !== null ? draggedLeftIdx : (fromData !== "" ? Number(fromData) : pickedLeftIdx);
+                if (sourceLeft !== null && !Number.isNaN(sourceLeft)) {
+                    connectMatchPair(sourceLeft, rIdx);
+                }
+                draggedLeftIdx = null;
+            });
+
+            node.addEventListener('click', () => {
+                if (pickedLeftIdx !== null) {
+                    connectMatchPair(pickedLeftIdx, rIdx);
+                } else {
+                    Object.keys(mapObj).forEach(k => {
+                        if (Number(mapObj[k]) === Number(rIdx)) {
+                            delete mapObj[k];
+                        }
+                    });
+                    saveExamProgress();
+                    renderMatchQuestion(q);
+                }
+            });
+
+            rightCol.appendChild(node);
+        });
+
+        const totalPairs = q.leftItems.length;
+        const currentPairs = Object.keys(mapObj).length;
+        document.getElementById('match-counter').textContent = toFaDigits(`اتصال‌ها: ${currentPairs} از ${totalPairs}`);
+
+        requestAnimationFrame(() => drawMatchGlowLines());
+    }
+
+    function drawMatchGlowLines() {
+        const q = selectedQuestions[currentIndex];
+        if (!q || q.type !== "match") return;
+
+        const svg = document.getElementById('match-svg');
+        const svgLayer = document.getElementById('match-svg-layer');
+        const board = document.getElementById('match-board');
+        if (!svg || !svgLayer || !board) return;
+
+        const layerRect = svgLayer.getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${Math.max(layerRect.width, 10)} ${Math.max(layerRect.height, 10)}`);
+        svg.innerHTML = "";
+
+        const mapObj = ensureMatchMap(q);
+        Object.keys(mapObj).forEach(lIdx => {
+            const rIdx = mapObj[lIdx];
+            const leftPort = board.querySelector(`[data-port="left-${lIdx}"]`);
+            const rightPort = board.querySelector(`[data-port="right-${rIdx}"]`);
+            if (!leftPort || !rightPort) return;
+
+            const lRect = leftPort.getBoundingClientRect();
+            const rRect = rightPort.getBoundingClientRect();
+
+            const x1 = lRect.left + lRect.width / 2 - layerRect.left;
+            const y1 = lRect.top + lRect.height / 2 - layerRect.top;
+            const x2 = rRect.left + rRect.width / 2 - layerRect.left;
+            const y2 = rRect.top + rRect.height / 2 - layerRect.top;
+
+            const midX = (x1 + x2) / 2;
+            const pathD = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathD);
+            path.setAttribute("class", "glow-line");
+            svg.appendChild(path);
+        });
+    }
+
+    function renderQuestion(resetTimer = false) {
+        const q = selectedQuestions[currentIndex];
+        const letters = ['الف', 'ب', 'ج', 'د'];
+        pickedLeftIdx = null;
+        draggedLeftIdx = null;
+
+        document.getElementById('question-counter').textContent = toFaDigits(`سوال ${currentIndex + 1} از ۲۰`);
+        document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 20) * 100}%`;
+        document.getElementById('lesson-tag').textContent = toFaDigits(q.lesson);
+        document.getElementById('type-tag').textContent = getTypeLabel(q.type);
+        document.getElementById('question-text').textContent = toFaDigits(`${currentIndex + 1}- ${q.q}`);
+
+        const matchStage = document.getElementById('match-stage');
+        const tfContainer = document.getElementById('tf-container');
+        const optionsContainer = document.getElementById('options-container');
+
+        matchStage.classList.add('hidden');
+        tfContainer.classList.add('hidden');
+        optionsContainer.classList.add('hidden');
+        optionsContainer.innerHTML = '';
+        tfContainer.innerHTML = '';
+
+        if (q.type === "match") {
+            matchStage.classList.remove('hidden');
+            renderMatchQuestion(q);
+        } else if (q.type === "tf") {
+            tfContainer.classList.remove('hidden');
+            const cardsData = [
+                { idx: 0, text: "صحیح است", symbol: "✔", cls: "true-card" },
+                { idx: 1, text: "غلط است", symbol: "✖", cls: "false-card" }
+            ];
+            cardsData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `tf-card ${item.cls} ${userAnswers[currentIndex] === item.idx ? "selected" : ""}`;
+                card.innerHTML = `
+                    <div class="tf-icon">${item.symbol}</div>
+                    <div class="tf-label">${item.text}</div>
+                `;
+                card.onclick = () => {
+                    userAnswers[currentIndex] = item.idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                tfContainer.appendChild(card);
+            });
+        } else {
+            optionsContainer.classList.remove('hidden');
+            q.options.forEach((optText, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+                div.innerHTML = `
+                    <span class="option-circle">${letters[idx]}</span>
+                    <span>${toFaDigits(optText)}</span>
+                `;
+                div.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    saveExamProgress();
+                    renderQuestion(false);
+                };
+                optionsContainer.appendChild(div);
+            });
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        if (currentIndex === 19) {
+            nextBtn.textContent = 'ثبت آزمون و مشاهده کارنامه ✔';
+            nextBtn.style.background = 'var(--success)';
+        } else {
+            nextBtn.textContent = 'ثبت پاسخ و سوال بعدی ⬅';
+            nextBtn.style.background = 'var(--primary)';
+        }
+
+        if (resetTimer) {
+            startQuestionTimer();
+        }
+    }
+
+    function hasUserAnsweredCurrent(q) {
+        const ans = userAnswers[currentIndex];
+        if (q.type === "match") {
+            return ans && typeof ans === "object" && Object.keys(ans).length === q.leftItems.length;
+        }
+        return ans !== null && ans !== undefined;
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+        const q = selectedQuestions[currentIndex];
+        if (currentIndex < 19) {
+            if (!hasUserAnsweredCurrent(q)) {
+                if (!confirm('پاسخ این سوال کامل نیست! اگر به سوال بعدی بروید نمره این سوال صفر می‌شود. ادامه می‌دهید؟')) {
+                    return;
+                }
+            }
+            clearInterval(questionTimerInterval);
+            currentIndex++;
+            saveExamProgress();
+            renderQuestion(true);
+        } else {
+            const msg = !hasUserAnsweredCurrent(q)
+                ? 'پاسخ سوال آخر کامل نیست (نمره آن صفر خواهد شد). آیا آزمون ثبت نهایی شود؟'
+                : 'آیا از ثبت نهایی آزمون و ارسال نتایج مطمئن هستید؟';
+
+            if (confirm(msg)) {
+                clearInterval(questionTimerInterval);
+                submitExam();
+            }
+        }
+    });
+
+    function submitExam() {
+        clearInterval(questionTimerInterval);
+        isExamActive = false;
+        hideScreenshotShield();
+        clearExamProgress();
+
+        const attemptsKey = getAttemptsKey(currentStudent.code);
+        const updatedAttempts = getStudentAttempts(currentStudent.code) + 1;
+        localStorage.setItem(attemptsKey, String(updatedAttempts));
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+        const summaryDetails = [];
+
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        selectedQuestions.forEach((q, idx) => {
+            const uAns = userAnswers[idx];
+            const itemDiv = document.createElement('div');
+            const qKind = getTypeLabel(q.type);
+
+            if (q.type === "match") {
+                const mapObj = (uAns && typeof uAns === "object") ? uAns : {};
+                const pairCount = Object.keys(mapObj).length;
+                if (pairCount === 0) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون اتصال / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.answerSummary}</span>`);
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (isMatchAnswerCorrect(q, mapObj)) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (صحیح - نمره: ۱)</span>`);
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ اتصال شما: ${formatUserMatchSummary(q, mapObj)} (نمره: ۰) | ✔ صحیح: ${q.answerSummary}</span>`);
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            } else {
+                if (uAns === null || uAns === undefined) {
+                    unansweredCount++;
+                    itemDiv.className = 'review-item';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#64748b">وضعیت: بدون پاسخ / پایان زمان (نمره: ۰) | ✔ پاسخ صحیح: ${q.options[q.answer]}</span>`);
+                    summaryDetails.push(`س${idx + 1}: بی‌پاسخ(0)`);
+                } else if (uAns === q.answer) {
+                    correctCount++;
+                    itemDiv.className = 'review-item correct';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#065f46">✔ پاسخ شما: ${q.options[uAns]} (صحیح - نمره: ۱)</span>`);
+                    summaryDetails.push(`س${idx + 1}: صحیح(1)`);
+                } else {
+                    wrongCount++;
+                    itemDiv.className = 'review-item wrong';
+                    itemDiv.innerHTML = toFaDigits(`<strong>سوال ${idx + 1} [${qKind} - ${q.lesson}]: ${q.q}</strong><br><span style="color:#991b1b">✖ پاسخ شما: ${q.options[uAns]} (نمره: ۰) | ✔ صحیح: ${q.options[q.answer]}</span>`);
+                    summaryDetails.push(`س${idx + 1}: غلط(0)`);
+                }
+            }
+
+            reviewContainer.appendChild(itemDiv);
+        });
+
+        const finalScore = correctCount;
+        const percentage = Math.round((correctCount / 20) * 100);
+
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        document.getElementById('res-name').textContent = currentStudent.name;
+        document.getElementById('res-code').textContent = toFaDigits(currentStudent.code);
+        document.getElementById('res-father').textContent = currentStudent.father;
+        document.getElementById('res-attempt').textContent = toFaDigits(`نوبت ${updatedAttempts} از ${MAX_ATTEMPTS}`);
+
+        document.getElementById('final-score').textContent = toFaDigits(finalScore);
+        document.getElementById('stat-correct').textContent = toFaDigits(correctCount);
+        document.getElementById('stat-wrong').textContent = toFaDigits(wrongCount);
+        document.getElementById('stat-unanswered').textContent = toFaDigits(unansweredCount);
+
+        sendResultsToSheet({
+            timestamp: new Date().toLocaleString('fa-IR'),
+            studentCode: currentStudent.code,
+            attemptNumber: updatedAttempts,
+            fullName: currentStudent.name,
+            fatherName: currentStudent.father,
+            score: finalScore,
+            percentage: percentage + "%",
+            correctCount: correctCount,
+            wrongCount: wrongCount,
+            unansweredCount: unansweredCount,
+            questionsSummary: summaryDetails.join(" | ")
+        });
+    }
+
+    function sendResultsToSheet(payload) {
+        const statusEl = document.getElementById('sync-status');
+
+        if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '⚠ لینک گوگل اسکریپت تنظیم نشده است (نتایج فقط در صفحه نمایش داده شدند).';
+            return;
+        }
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            statusEl.className = 'sync-status sync-success';
+            statusEl.textContent = '✅ نتایج آزمون با موفقیت ارسال و ثبت شد.';
+        })
+        .catch(() => {
+            statusEl.className = 'sync-status sync-error';
+            statusEl.textContent = '❌ خطا در ارسال به گوگل شیت! لطفاً از کارنامه خود عکس بگیرید.';
+        });
+    }
+
+    function toPersianDigitsSchedule(val) {
+        const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+        return String(val).replace(/\d/g, (d) => persianDigits[Number(d)]);
+    }
+
+    function formatScheduleDuration(diffMs) {
+        if (diffMs <= 0) return '<span dir="ltr" style="display:inline-block;">۰۰:۰۰:۰۰</span>';
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(minutes).padStart(2, "0");
+        const ss = String(seconds).padStart(2, "0");
+
+        const timePart = toPersianDigitsSchedule(`${hh}:${mm}:${ss}`);
+        if (days > 0) {
+            return `${toPersianDigitsSchedule(days)} روز و <span dir="ltr" style="display:inline-block;">${timePart}</span>`;
+        }
+        return `<span dir="ltr" style="display:inline-block;">${timePart}</span>`;
+    }
+
+    function updateExamScheduleAndCountdown() {
+        const nowMs = Date.now();
+        const startMs = EXAM_START_ISO ? Date.parse(EXAM_START_ISO) : NaN;
+        const endMs   = EXAM_END_ISO   ? Date.parse(EXAM_END_ISO)   : NaN;
+
+        const examBox = document.getElementById("exam-container");
+        const scheduleBox = document.getElementById("exam-schedule-box");
+        const scheduleMsg = document.getElementById("exam-schedule-message");
+        const countdownEl = document.getElementById("exam-countdown-timer");
+
+        // ۱. هنوز زمان شروع نرسیده است
+        if (!isNaN(startMs) && nowMs < startMs) {
+            if (examBox) examBox.style.display = "none";
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#eff6ff";
+                scheduleBox.style.color = "#1d4ed8";
+                scheduleBox.style.border = "1px solid #bfdbfe";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون هنوز فعال نشده است. زمان باقی‌مانده تا شروع آزمون (ساعت 20:00):";
+            }
+            if (countdownEl) {
+                countdownEl.innerHTML = formatScheduleDuration(startMs - nowMs);
+            }
+            return false;
+        }
+
+        // ۲. مهلت آزمون تمام شده است
+        if (!isNaN(endMs) && nowMs > endMs) {
+            if (examBox) examBox.style.display = "none";
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#fef2f2";
+                scheduleBox.style.color = "#b91c1c";
+                scheduleBox.style.border = "1px solid #fecaca";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون غیرفعال است. مهلت شرکت در آزمون به پایان رسیده است.";
+            }
+            if (countdownEl) {
+                countdownEl.textContent = "";
+            }
+            return false;
+        }
+
+        // ۳. آزمون در بازه مجاز فعال است
+        if (examBox) examBox.style.display = "block";
+        if (!isNaN(endMs) && nowMs <= endMs) {
+            if (scheduleBox) {
+                scheduleBox.style.display = "block";
+                scheduleBox.style.background = "#f0fdf4";
+                scheduleBox.style.color = "#15803d";
+                scheduleBox.style.border = "1px solid #bbf7d0";
+            }
+            if (scheduleMsg) {
+                scheduleMsg.textContent = "آزمون فعال است. زمان باقی‌مانده تا پایان مهلت آزمون:";
+            }
+            if (countdownEl) {
+                countdownEl.innerHTML = formatScheduleDuration(endMs - nowMs);
+            }
+        } else if (scheduleBox) {
+            scheduleBox.style.display = "none";
+        }
+
+        return true;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateExamScheduleAndCountdown();
+        setInterval(updateExamScheduleAndCountdown, 1000);
+    });
+</script>
+
+</body>
+</html>
